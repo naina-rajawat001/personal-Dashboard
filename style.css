@@ -50,3 +50,32 @@ div#crypto-top > span {
 div#crypto > p {
     margin: 0;
 }
+
+div#Weather {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-self: flex-start;
+}
+
+
+
+.icon-img {
+    max-width: 70px;
+}
+
+.weather-temp {
+    margin: 0px;
+    font-size: 1.8rem;
+}
+
+.weather-city {
+    width: 100%;
+    margin: 0px;
+    text-align: right;
+    margin-top: -15px;
+}
+
+
+

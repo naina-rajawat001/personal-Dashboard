@@ -1,4 +1,4 @@
-let url = "https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=sea"
+let url = "https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=rivers&nature&waterfalls"
 
 
 function getbackground() {
@@ -36,17 +36,33 @@ fetch("https://api.coingecko.com/api/v3/coins/dogecoin")
 .catch(err => console.log("something wrong error raised"))
 
 
-fetch("https://timeapi.io/api/time/current/zone?timeZone=Asia%2FKolkata")
-.then(res => res.json())
-.then(data =>{
-    let amPm 
-    if (data.hour >= 12) {
-        amPm = "PM"
-    }
-    else {
-        amPm = "AM"
-    }
+setInterval(() => {
+    const data = new Date()
+    document.getElementById("time").textContent = data.toLocaleTimeString("en-us", {timeStyle: "short"})
+}, 1000)
 
-    console.log(`${data.hour > 12? data.hour - 12 : data.hour}:${data.minute} ${amPm}`)
-})
-.catch (err => console.log(err))
+
+navigator.geolocation.getCurrentPosition(position => {
+    fetch(`https://apis.scrimba.com/openweathermap/data/2.5/weather?lat=${position.coords.latitude}&lon=${position.coords.longitude}&units=imperial`)
+    .then(res=> {
+        if(!res.ok) {
+            throw Error ("weather data not available")
+        }
+        return res.json()
+    })
+    .then(data =>{
+        let imgUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`
+        console.log(imgUrl)
+        console.log(data)
+        document.getElementById("Weather").innerHTML = `<img src="${imgUrl}" class="icon-img"/>
+                                                        <p class="weather-temp">${Math.round(data.main.temp)}º</p>
+                                                        <p class="weather-city">${data.name}</p>
+                                                       `                                               
+
+    })
+    .catch(err => console.error(err))
+}) 
+
+
+
+
