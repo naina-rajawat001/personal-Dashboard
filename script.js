@@ -1,11 +1,10 @@
-let url = "https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=night"
+let url = "https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=sea"
 
 
 function getbackground() {
     fetch(url)
     .then(res=> res.json())
     .then(data => {
-        console.log(data.urls.full)
         document.getElementById("image-author").textContent = `By: ${data.user.name}`   
         document.body.style.backgroundImage = `url(${data.urls.full})`
     })
@@ -19,6 +18,35 @@ function getbackground() {
 
 getbackground()
 
-fetch("https://www.coingecko.com/api/documentations/v3#/bitcoin")
-.then(res=> res.json())
-.then(data => console.log(data))
+fetch("https://api.coingecko.com/api/v3/coins/dogecoin")
+.then(res=> {
+    if (!res.ok) {
+        throw Error ("something wrong")
+    }
+    return res.json()
+})
+.then(data => {
+    document.getElementById("crypto-top").innerHTML = `<img src = ${data.image.small} id="currency-img">
+                                                    <span id="currency">${data.name}</span>`
+    document.getElementById("crypto").innerHTML += `<p>🎯: $${data.market_data.current_price.usd}</p>
+                                                    <p>👆: $${data.market_data.high_24h.usd}</p>
+                                                    <p>👇: $${data.market_data.low_24h.usd}</p>
+                                                    `
+})
+.catch(err => console.log("something wrong error raised"))
+
+
+fetch("https://timeapi.io/api/time/current/zone?timeZone=Asia%2FKolkata")
+.then(res => res.json())
+.then(data =>{
+    let amPm 
+    if (data.hour >= 12) {
+        amPm = "PM"
+    }
+    else {
+        amPm = "AM"
+    }
+
+    console.log(`${data.hour > 12? data.hour - 12 : data.hour}:${data.minute} ${amPm}`)
+})
+.catch (err => console.log(err))
