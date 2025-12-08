@@ -51,11 +51,12 @@ navigator.geolocation.getCurrentPosition(position => {
         return res.json()
     })
     .then(data =>{
+        let fehraniteTemp = data.main.temp
+        let celciusTemp = (fehraniteTemp-32) * 5/9
         let imgUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`
-        console.log(imgUrl)
-        console.log(data)
+        
         document.getElementById("Weather").innerHTML = `<img src="${imgUrl}" class="icon-img"/>
-                                                        <p class="weather-temp">${Math.round(data.main.temp)}º</p>
+                                                        <p class="weather-temp">${Math.round(celciusTemp)}º</p>
                                                         <p class="weather-city">${data.name}</p>
                                                        `                                               
 
